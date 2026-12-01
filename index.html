@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!-- Files in this folder: index.html (structure, this file) · style.css (looks) · script.js (behaviour). Keep them together. -->
+<!-- Page layout for Word Guess. The 6×5 grid and the keyboard are built by script.js; the help/stats/settings popups are at the bottom of this file. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Makes the page fit phone screens (and lets it use the full screen on notched phones). -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<title>Word Guess</title>
+<!-- Looks: all colours, sizes and animations are in style.css. -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- BACK BUTTON: change href to wherever your games menu / home page lives on your site -->
+<nav class="back-nav"><a class="back-link" href="../index.html">&larr; All games</a></nav>
+
+<div class="app">
+  <!-- Header: help (?) · title · statistics and settings buttons. -->
+  <header>
+    <div class="left"><button class="icon" id="helpBtn" aria-label="How to play">?</button></div>
+    <h1>Word Guess</h1>
+    <div class="right">
+      <button class="icon" id="statsBtn" aria-label="Statistics">📊</button>
+      <button class="icon" id="settingsBtn" aria-label="Settings">⚙️</button>
+    </div>
+  </header>
+
+  <!-- Daily word / Random word switch. -->
+  <div class="seg" id="modeSeg">
+    <button data-mode="daily" aria-pressed="true">Daily Word</button>
+    <button data-mode="random" aria-pressed="false">Random Word</button>
+  </div>
+  <div class="info"><span id="infoText"></span><button class="small-btn" id="newWord" hidden>New word</button></div>
+
+  <!-- Where the guess grid is built. -->
+  <div class="board-wrap"><div class="board" id="board" aria-label="Game board"></div></div>
+
+  <!-- On-screen keyboard. -->
+  <div class="kb" id="kb"></div>
+</div>
+
+<!-- Pop-up messages ('Not enough letters'…). -->
+<div id="toasts" aria-live="polite"></div>
+
+<!-- Popup layer: one of the three .modal cards below is shown at a time (openModal() in script.js). -->
+<div id="overlay" hidden>
+  <!-- How to play -->
+  <section class="modal" id="m-help" hidden>
+    <button class="close" data-close aria-label="Close">✕</button>
+    <h2>How to play</h2>
+    <p>Guess the secret 5-letter word in 6 tries. After each guess, the tiles show how close you were.</p>
+    <div class="example">
+      <div class="tile" data-state="correct" data-letter="1">c</div><div class="tile" data-letter="1">l</div><div class="tile" data-letter="1">o</div><div class="tile" data-letter="1">u</div><div class="tile" data-letter="1">d</div>
+    </div>
+    <p><b>C</b> is in the word and in the right spot.</p>
+    <div class="example">
+      <div class="tile" data-letter="1">p</div><div class="tile" data-state="present" data-letter="1">l</div><div class="tile" data-letter="1">a</div><div class="tile" data-letter="1">n</div><div class="tile" data-letter="1">t</div>
+    </div>
+    <p><b>L</b> is in the word but in the wrong spot.</p>
+    <div class="example">
+      <div class="tile" data-letter="1">s</div><div class="tile" data-letter="1">m</div><div class="tile" data-letter="1">i</div><div class="tile" data-state="absent" data-letter="1">l</div><div class="tile" data-letter="1">e</div>
+    </div>
+    <p><b>L</b> is not in the word at all.</p>
+    <p><b>Daily Word</b> is the same for everyone and changes at midnight. <b>Random Word</b> lets you play as many rounds as you like.</p>
+  </section>
+
+  <!-- Stats -->
+  <section class="modal" id="m-stats" hidden>
+    <button class="close" data-close aria-label="Close">✕</button>
+    <h2 id="statsTitle">Statistics</h2>
+    <div class="stats" id="statGrid"></div>
+    <h3>Guess distribution</h3>
+    <div class="dist" id="dist"></div>
+    <div class="result" id="result" hidden></div>
+  </section>
+
+  <!-- Settings -->
+  <section class="modal" id="m-settings" hidden>
+    <button class="close" data-close aria-label="Close">✕</button>
+    <h2>Settings</h2>
+    <div class="setting"><div>Hard mode<small>Revealed hints must be used in later guesses</small></div><button class="switch" id="swHard" role="switch" aria-checked="false" aria-label="Hard mode"></button></div>
+    <div class="setting"><div>High contrast colors<small>Orange and blue instead of green and yellow</small></div><button class="switch" id="swContrast" role="switch" aria-checked="false" aria-label="High contrast colors"></button></div>
+    <div class="setting"><div>Sound effects</div><button class="switch" id="swSound" role="switch" aria-checked="true" aria-label="Sound effects"></button></div>
+  </section>
+</div>
+
+<!-- All the game logic lives in script.js (loaded last so the page elements above already exist). -->
+<script src="script.js"></script>
+</body>
+</html>
